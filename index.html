@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Allen</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: UnifrakturMaguntia (Gothic) & Cormorant Garamond (Elegant Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --color-bg: #0D0D0D;
+            --color-crimson: #990000;
+            --color-burgundy: #4A0011;
+            --color-wine: #2C000E;
+            --color-silver: #CCCCCC;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-silver);
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+        }
+
+        .font-gothic {
+            font-family: 'UnifrakturMaguntia', cursive;
+            letter-spacing: 1px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-crimson);
+            border-radius: 3px;
+        }
+
+        /* Mist/Fog Effect */
+        .fog-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+
+        /* Custom Vintage Frame Borders */
+        .vintage-border {
+            border: 2px solid var(--color-crimson);
+            outline: 1px solid var(--color-silver);
+            outline-offset: -6px;
+            background: linear-gradient(135deg, rgba(20,20,20,0.95) 0%, rgba(10,10,10,0.98) 100%);
+            box-shadow: 0 0 30px rgba(153, 0, 0, 0.2);
+        }
+
+        /* Candle Flicker Animation */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.1) translateY(-1px); opacity: 1; filter: drop-shadow(0 0 12px #ff4d4d); }
+        }
+        .candle-glow {
+            animation: flicker 1.5s infinite alternate ease-in-out;
+        }
+
+        /* Flower petals falling simulation canvas */
+        #petal-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Smooth transition sections */
+        .page-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .page-section.active {
+            display: flex;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="select-none">
+
+    <!-- Ambient Audio Controls -->
+    <div class="fixed bottom-6 right-6 z-50 flex items-center space-x-3 bg-black/60 backdrop-blur-md p-2 rounded-full border border-red-900/40">
+        <button id="music-toggle" class="w-10 h-10 rounded-full bg-stone-900 flex items-center justify-center text-red-600 border border-red-700/30 hover:bg-red-950 transition">
+            <i id="music-icon" class="fas fa-play"></i>
+        </button>
+        <span class="text-xs font-serif text-stone-400 pr-3 select-none hidden md:inline">Dark Waltz Melancholy</span>
+        <!-- Quiet background placeholder source -->
+        <audio id="bg-audio" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+    </div>
+
+    <!-- Background Garden Canvas & Mist -->
+    <canvas id="petal-canvas"></canvas>
+    <div class="fog-container bg-[url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1974&auto=format&fit=crop')] bg-cover bg-center"></div>
+
+    <!-- ================== LOADING SCREEN ================== -->
+    <div id="loading-screen" class="fixed inset-0 bg-[#0D0D0D] z-50 flex flex-col items-center justify-center transition-opacity duration-1000">
+        <div class="relative w-28 h-28 flex items-center justify-center mb-4">
+            <i class="fas fa-seedling text-red-800 text-4xl animate-pulse absolute"></i>
+            <i class="fas fa-rose text-red-600 text-6xl opacity-0 transition-opacity duration-1000 scale-75" id="loading-rose"></i>
+        </div>
+        <h2 class="font-gothic text-red-600 text-2xl tracking-widest uppercase">The Garden is Preparing...</h2>
+        <p class="text-stone-500 text-xs mt-2 italic">Cultivating memories</p>
+    </div>
+
+    <!-- ================== SECTION 1: COVER ================== -->
+    <section id="sec-cover" class="page-section active min-h-screen w-full flex flex-col items-center justify-center px-4 text-center relative z-10">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/40 to-[#0D0D0D]"></div>
+        
+        <div class="relative z-10 max-w-xl mx-auto vintage-border p-8 md:p-12 mx-4 rounded-sm">
+            <div class="text-red-700 text-xl mb-4 tracking-widest font-gothic">🥀 An Eternal Blooming</div>
+            <h1 class="font-gothic text-5xl md:text-7xl text-red-600 mb-6 drop-shadow-md">Happy Birthday, Allen</h1>
+            <p class="text-stone-300 text-lg md:text-xl italic mb-10 font-serif">
+                "Among all the roses in this garden, one bloomed just for u today."
+            </p>
+            <button onclick="changeSection('sec-letter')" class="group relative px-8 py-3 bg-stone-950 border border-red-800 text-red-500 tracking-wider font-serif uppercase text-sm hover:text-white hover:border-red-600 transition-all duration-300 overflow-hidden shadow-lg">
+                <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-red-950 to-transparent -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></span>
+                <span class="relative flex items-center space-x-2">
+                    <span>Enter The Garden</span> 
+                    <i class="fas fa-chevron-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                </span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ================== SECTION 2: BIRTHDAY LETTER ================== -->
+    <section id="sec-letter" class="page-section min-h-screen w-full flex flex-col items-center justify-center p-4 md:p-8 relative z-10">
+        <div class="max-w-2xl w-full vintage-border p-6 md:p-10 rounded-sm relative">
+            <h2 class="font-gothic text-3xl text-red-600 mb-6 border-b border-red-900/40 pb-2 flex items-center justify-between">
+                <span>A Letter For You</span>
+                <span class="text-stone-600 text-sm font-serif">🖤 01</span>
+            </h2>
+            <div class="text-stone-300 leading-relaxed font-serif text-base md:text-lg space-y-4 max-h-[60vh] overflow-y-auto pr-2">
+                <p class="italic text-red-500/80 mb-2">happy birthday, allen. 🤍</p>
+                <p>i honestly don't know where to start cuz no matter how many words i write, they'll never be enough to tell u how grateful i am that our paths crossed. it's still crazy to think that one random roblox game introduced me to someone as precious as u.</p>
+                <p>thank u for every conversation, every laugh, every random moment we've shared. maybe they seemed small, but they've become memories i'll always keep.</p>
+                <p>i hope this new year of ur life brings u more happiness than sadness, more peace than worries, and more reasons to smile. i hope all ur dreams slowly come true, every prayer u've been holding onto gets answered, and life treats u with all the kindness u deserve.</p>
+                <p>please don't be too hard on urself, okay? u're doing better than u think. thank u for existing, and thank u for being someone i'm genuinely grateful to know. happy birthday once again, kak. 🥀</p>
+            </div>
+            <div class="mt-8 flex justify-between items-center">
+                <button onclick="changeSection('sec-cover')" class="text-xs uppercase tracking-wider text-stone-500 hover:text-red-500 transition"><i class="fas fa-arrow-left mr-2"></i> Back</button>
+                <button onclick="changeSection('sec-story')" class="px-6 py-2 bg-red-950/40 border border-red-900 text-red-400 hover:bg-red-900 hover:text-white transition text-xs uppercase tracking-wider">Step Deeper <i class="fas fa-arrow-right ml-2"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================== SECTION 3: OUR STORY ================== -->
+    <section id="sec-story" class="page-section min-h-screen w-full flex flex-col items-center justify-center p-4 md:p-8 relative z-10">
+        <div class="max-w-2xl w-full vintage-border p-6 md:p-10 rounded-sm">
+            <h2 class="font-gothic text-3xl text-red-600 mb-6 border-b border-red-900/40 pb-2 flex items-center justify-between">
+                <span>Our Story</span>
+                <span class="text-stone-600 text-sm font-serif">🌹 02</span>
+            </h2>
+            <div class="relative pl-6 border-l border-red-900/60 space-y-8 my-6">
+                <div class="relative">
+                    <span class="absolute -left-[31px] top-1 bg-[#0D0D0D] p-1 text-red-600 text-xs"><i class="fas fa-gamepad"></i></span>
+                    <h3 class="text-red-500 font-serif font-semibold text-lg">The Genesis</h3>
+                    <p class="text-stone-300 mt-1 text-sm md:text-base">who would've thought we'd meet because of one random roblox game? we were literally just strangers, and somehow that one small moment turned into countless conversations, laughs, and memories i never expected to have.</p>
+                </div>
+                <div class="relative">
+                    <span class="absolute -left-[31px] top-1 bg-[#0D0D0D] p-1 text-red-600 text-xs"><i class="fas fa-heart-broken"></i></span>
+                    <h3 class="text-red-500 font-serif font-semibold text-lg">Beyond The Screen</h3>
+                    <p class="text-stone-300 mt-1 text-sm md:text-base">i never imagined that someone i randomly met online would become someone i genuinely care about. i'm really thankful life decided to let our paths cross that day, cuz without it, maybe we'd still be strangers.</p>
+                </div>
+                <div class="relative">
+                    <span class="absolute -left-[31px] top-1 bg-[#0D0D0D] p-1 text-red-600 text-xs"><i class="fas fa-infinity"></i></span>
+                    <h3 class="text-red-500 font-serif font-semibold text-lg">The Continuous Thread</h3>
+                    <p class="text-stone-300 mt-1 text-sm md:text-base">every little memory we've made means more to me than u probably know, and i hope this is only the beginning of our story.</p>
+                </div>
+            </div>
+            <div class="mt-8 flex justify-between items-center">
+                <button onclick="changeSection('sec-letter')" class="text-xs uppercase tracking-wider text-stone-500 hover:text-red-500 transition"><i class="fas fa-arrow-left mr-2"></i> Back</button>
+                <button onclick="changeSection('sec-love')" class="px-6 py-2 bg-red-950/40 border border-red-900 text-red-400 hover:bg-red-900 hover:text-white transition text-xs uppercase tracking-wider">Continue <i class="fas fa-arrow-right ml-2"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================== SECTION 4: WHAT I LOVE MOST ================== -->
+    <section id="sec-love" class="page-section min-h-screen w-full flex flex-col items-center justify-center p-4 md:p-8 relative z-10">
+        <div class="max-w-2xl w-full vintage-border p-6 md:p-10 rounded-sm">
+            <h2 class="font-gothic text-3xl text-red-600 mb-6 border-b border-red-900/40 pb-2 flex items-center justify-between">
+                <span>What I Love Most About U</span>
+                <span class="text-stone-600 text-sm font-serif">❤️ 03</span>
+            </h2>
+            <p class="text-stone-300 italic mb-6 text-sm md:text-base">"what i love most about u isn't just one thing, it's everything that makes u who u are."</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                <div class="bg-black/40 border border-stone-800 p-4 rounded hover:border-red-900/60 transition">
+                    <h3 class="text-red-500 font-serif font-semibold"><i class="fas fa-star text-xs mr-2"></i> Genuine & Kind</h3>
+                    <p class="text-xs text-stone-400 mt-1">i love how genuine u are, how kind u treat people, and how easy it is to feel comfortable around u.</p>
+                </div>
+                <div class="bg-black/40 border border-stone-800 p-4 rounded hover:border-red-900/60 transition">
+                    <h3 class="text-red-500 font-serif font-semibold"><i class="fas fa-sun text-xs mr-2"></i> Unconscious Warmth</h3>
+                    <p class="text-xs text-stone-400 mt-1">i admire the way u stay true to urself, the way u can make ordinary conversations feel special, and the warmth u bring without even realizing it.</p>
+                </div>
+            </div>
+            <p class="text-stone-300 mt-6 text-sm md:text-base border-t border-stone-900 pt-4">
+                u have such a beautiful heart, and i hope u never lose that no matter what life throws at u. thank u for simply being u, because that's more than enough to make people appreciate having u in their lives.
+            </p>
+
+            <div class="mt-8 flex justify-between items-center">
+                <button onclick="changeSection('sec-story')" class="text-xs uppercase tracking-wider text-stone-500 hover:text-red-500 transition"><i class="fas fa-arrow-left mr-2"></i> Back</button>
+                <button onclick="changeSection('sec-wishes')" class="px-6 py-2 bg-red-950/40 border border-red-900 text-red-400 hover:bg-red-900 hover:text-white transition text-xs uppercase tracking-wider">View Wishes <i class="fas fa-arrow-right ml-2"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================== SECTION 5: FOUR WISHES ================== -->
+    <section id="sec-wishes" class="page-section min-h-screen w-full flex flex-col items-center justify-center p-4 md:p-8 relative z-10">
+        <div class="max-w-3xl w-full text-center">
+            <h2 class="font-gothic text-4xl text-red-600 mb-2">Four Wishes</h2>
+            <p class="text-stone-400 text-sm italic mb-10">Click each bloom to unveil a promise</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
+                <!-- Wish 1 -->
+                <div onclick="revealWish(this, 'i hope u\'re always happy, even on the hardest days.')" class="cursor-pointer group bg-stone-950 border border-stone-800/80 p-6 flex flex-col items-center justify-center min-h-[160px] rounded transition-all duration-500 hover:border-red-800">
+                    <i class="fas fa-rose text-red-700 text-3xl group-hover:scale-110 transition-transform duration-300 mb-3"></i>
+                    <span class="text-stone-500 text-xs tracking-wider uppercase group-hover:text-red-400">First Bloom</span>
+                    <p class="wish-text hidden text-xs text-stone-300 mt-2 italic px-1"></p>
+                </div>
+                <!-- Wish 2 -->
+                <div onclick="revealWish(this, 'i hope u stay healthy and always take good care of urself.')" class="cursor-pointer group bg-stone-950 border border-stone-800/80 p-6 flex flex-col items-center justify-center min-h-[160px] rounded transition-all duration-500 hover:border-red-800">
+                    <i class="fas fa-rose text-red-900 text-3xl group-hover:scale-110 transition-transform duration-300 mb-3"></i>
+                    <span class="text-stone-500 text-xs tracking-wider uppercase group-hover:text-red-400">Second Bloom</span>
+                    <p class="wish-text hidden text-xs text-stone-300 mt-2 italic px-1"></p>
+                </div>
+                <!-- Wish 3 -->
+                <div onclick="revealWish(this, 'i hope every dream u\'re chasing finds its way to u.')" class="cursor-pointer group bg-stone-950 border border-stone-800/80 p-6 flex flex-col items-center justify-center min-h-[160px] rounded transition-all duration-500 hover:border-red-800">
+                    <i class="fas fa-rose text-stone-800 text-3xl group-hover:scale-110 transition-transform duration-300 mb-3"></i>
+                    <span class="text-stone-500 text-xs tracking-wider uppercase group-hover:text-red-400">Third Bloom</span>
+                    <p class="wish-text hidden text-xs text-stone-300 mt-2 italic px-1"></p>
+                </div>
+                <!-- Wish 4 -->
+                <div onclick="revealWish(this, 'and i hope one day we\'ll finally meet irl and make even more memories together.')" class="cursor-pointer group bg-stone-950 border border-stone-800/80 p-6 flex flex-col items-center justify-center min-h-[160px] rounded transition-all duration-500 hover:border-red-800">
+                    <i class="fas fa-rose text-red-600 text-3xl group-hover:scale-110 transition-transform duration-300 mb-3"></i>
+                    <span class="text-stone-500 text-xs tracking-wider uppercase group-hover:text-red-400">Fourth Bloom</span>
+                    <p class="wish-text hidden text-xs text-stone-300 mt-2 italic px-1"></p>
+                </div>
+            </div>
+
+            <div class="mt-12 flex justify-center space-x-6">
+                <button onclick="changeSection('sec-love')" class="text-xs uppercase tracking-wider text-stone-500 hover:text-red-500 transition"><i class="fas fa-arrow-left mr-2"></i> Back</button>
+                <button onclick="changeSection('sec-meet')" class="px-6 py-2 bg-red-950/40 border border-red-900 text-red-400 hover:bg-red-900 hover:text-white transition text-xs uppercase tracking-wider">Look Ahead <i class="fas fa-arrow-right ml-2"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================== SECTION 6: UNTIL WE MEET ================== -->
+    <section id="sec-meet" class="page-section min-h-screen w-full flex flex-col items-center justify-center p-4 md:p-8 relative z-10">
+        <div class="max-w-xl w-full vintage-border p-6 md:p-10 rounded-sm text-center">
+            <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center rounded-full bg-black/60 border border-stone-800">
+                <i class="fas fa-moon text-stone-500 candle-glow text-xl"></i>
+            </div>
+            <h2 class="font-gothic text-3xl text-red-600 mb-4">Until We Meet</h2>
+            <div class="text-stone-300 font-serif space-y-4 text-sm md:text-base leading-relaxed text-left">
+                <p>one of my biggest wishes is that someday we'll finally meet outside of a screen. no more roblox, no more distance, just a real hello and real memories together.</p>
+                <p>i wanna laugh about how everything started from one random game and realize how far we've come since then.</p>
+                <p class="italic text-center text-red-500 mt-4">until that day comes, let's keep making memories, one conversation at a time. i'll be looking forward to the day we can finally say, "we made it." 🥀</p>
+            </div>
+
+            <div class="mt-10 flex justify-between items-center border-t border-stone-900/60 pt-4">
+                <button onclick="changeSection('sec-wishes')" class="text-xs uppercase tracking-wider text-stone-500 hover:text-red-500 transition"><i class="fas fa-arrow-left mr-2"></i> Back</button>
+    
